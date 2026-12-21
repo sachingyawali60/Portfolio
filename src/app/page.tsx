@@ -27,6 +27,8 @@ import { expertise } from "@/data/expertise";
 import { media } from "@/data/media";
 import { personal } from "@/data/personal";
 import { skillGroups } from "@/data/skills";
+import { JsonLd } from "@/components/json-ld";
+import { createWebPageSchema } from "@/lib/json-ld";
 
 const expertiseIcons = [
   Gauge,
@@ -48,10 +50,16 @@ const processSteps = [
 
 export default function Home() {
   const tools = skillGroups.find((group) => group.title === "Analytics and Tools");
+  const pageSchema = createWebPageSchema(
+    "Sachin Gyawali | SEO & Growth Marketing Specialist",
+    "Sachin Gyawali is an SEO and growth marketing specialist in Nepal with experience in technical SEO, content strategy, analytics, Google Ads, and Meta Ads.",
+    "",
+  );
 
   return (
     <MotionProvider>
       <main>
+      <JsonLd data={pageSchema} />
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-content">

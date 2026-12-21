@@ -4,6 +4,11 @@ import { createPageMetadata } from "@/lib/metadata";
 import { Reveal, RevealGroup } from "@/components/reveal";
 import { MotionProvider } from "@/components/motion-provider";
 import { TimelineProgress } from "@/components/timeline-progress";
+import { JsonLd } from "@/components/json-ld";
+import {
+  createBreadcrumbSchema,
+  createWebPageSchema,
+} from "@/lib/json-ld";
 
 export const metadata = createPageMetadata(
   "Experience",
@@ -12,9 +17,21 @@ export const metadata = createPageMetadata(
 );
 
 export default function ExperiencePage() {
+  const pageSchema = createWebPageSchema(
+    "Experience",
+    "Review Sachin Gyawali's SEO and digital marketing experience in Kathmandu.",
+    "/experience",
+  );
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: "Home", path: "" },
+    { name: "Experience", path: "/experience" },
+  ]);
+
   return (
     <MotionProvider>
       <main>
+      <JsonLd data={pageSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <section className="page-hero">
         <div className="container page-intro">
           <span className="eyebrow">Professional experience</span>

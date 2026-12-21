@@ -727,6 +727,123 @@ li {
   font-size: clamp(17px, 1.4vw, 18px);
 }
 
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.breadcrumb a {
+  color: var(--accent);
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.article-card h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 28px);
+}
+
+.article-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.article-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 760px);
+  justify-content: center;
+  gap: 64px;
+}
+
+.table-of-contents {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+}
+
+.table-of-contents h2 {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+}
+
+.table-of-contents ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.table-of-contents li {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.table-of-contents a {
+  color: var(--muted);
+}
+
+.table-of-contents a:hover {
+  color: var(--accent);
+}
+
+.article-body h2 {
+  margin: 64px 0 20px;
+  scroll-margin-top: 96px;
+}
+
+.article-body h2:first-child {
+  margin-top: 0;
+}
+
+.article-body p,
+.article-body li {
+  color: var(--muted);
+}
+
+.article-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 24px;
+}
+
+.article-body li {
+  margin-bottom: 8px;
+}
+
 .prose-grid {
   display: grid;
   grid-template-columns: 0.7fr 1.3fr;
@@ -1132,6 +1249,19 @@ a.contact-card:hover {
   .timeline-content {
     padding-left: 0;
     border-left: 0;
+  }
+
+  .article-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .article-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .table-of-contents {
+    position: static;
   }
 
   .cta-panel {
