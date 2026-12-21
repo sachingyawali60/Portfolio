@@ -24,7 +24,6 @@
 .DS_Store
 *.pem
 /img/
-/public/Sachin-Gyawali-Resume.pdf
 
 # debug
 npm-debug.log*

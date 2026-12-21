@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "resume:pdf": "node scripts/create-resume.mjs",
     "start": "next start",
     "lint": "eslint"
   },
