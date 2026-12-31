@@ -6,7 +6,6 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { navigation } from "@/data/navigation";
 import { personal } from "@/data/personal";
-import { ThemeToggle } from "./theme-toggle";
 
 export function Header() {
   const pathname = usePathname();
@@ -95,6 +94,7 @@ export function Header() {
           <strong>{personal.name}</strong>
         </Link>
         <nav
+          id="primary-navigation"
           ref={navRef}
           className={open ? "nav-links nav-open" : "nav-links"}
           aria-label="Primary navigation"
@@ -120,12 +120,13 @@ export function Header() {
           />
         </nav>
         <div className="nav-actions">
-          <ThemeToggle />
           <button
             className="menu-button"
+            type="button"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
-            aria-label="Toggle navigation"
+            aria-controls="primary-navigation"
+            aria-label={open ? "Close navigation" : "Open navigation"}
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
