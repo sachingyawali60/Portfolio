@@ -25,7 +25,10 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
-const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+const gscVerification =
+  process.env.NEXT_PUBLIC_GSC_VERIFICATION ||
+  "A2IdzmzsXXOOugbJI8JHokHr6GUAPXBS19ZUDqe5Udw";
+const gtmContainerId = "GTM-P9FP6JNL";
 const ogImageUrl = `${siteConfig.url}/images/og.png`;
 
 export const metadata: Metadata = {
@@ -54,9 +57,7 @@ export const metadata: Metadata = {
     description: "SEO & Growth Marketing Specialist",
     images: [ogImageUrl],
   },
-  verification: gscVerification
-    ? { google: gscVerification }
-    : undefined,
+  verification: { google: gscVerification },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -71,6 +72,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${spaceGrotesk.variable}`}
     >
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${gtmContainerId}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${gtmContainerId}');`}
+        </Script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
         {gaId && (
