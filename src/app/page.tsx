@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
 import { CountUp } from "@/components/count-up";
 import { HeroActions, HeroCopy, HeroHeadline, HeroPortrait } from "@/components/hero-motion";
 import { JsonLd } from "@/components/json-ld";
@@ -31,11 +31,18 @@ export default function Home() {
         <section className="home-hero">
           <div className="container home-hero-grid">
             <div className="home-hero-copy">
-              <span className="hero-kicker">{personal.title} <span>·</span> {personal.location}</span>
-              <HeroHeadline lines={["Make search", "work harder."]} />
+              <span className="hero-kicker">
+                <span className="hero-role">{personal.title}</span>
+                <span className="hero-kicker-separator" aria-hidden="true">·</span>
+                <span className="hero-location">{personal.location}</span>
+              </span>
+              <HeroHeadline lines={["Make search ", "work harder"]} />
               <HeroCopy>
                 <div className="hero-copy">
-                  <p>{personal.intro}</p>
+                  <p className="hero-intro-full">{personal.intro}</p>
+                  <p className="hero-intro-mobile">
+                    I connect search, content, and paid media with intent.
+                  </p>
                   <div className="availability-row">
                     <span className="availability-dot" aria-hidden="true" />
                     <span>{personal.availabilityLabel}</span>
@@ -47,11 +54,13 @@ export default function Home() {
                 <Link className="button button-primary" href="/contact">
                   Let&apos;s work together <ArrowRight size={17} aria-hidden="true" />
                 </Link>
-                <Link className="button button-quiet" href="/experience">
-                  Explore my work <ArrowRight size={17} aria-hidden="true" />
-                </Link>
+                <div className="hero-links">
+                  <Link className="button button-quiet" href="/experience">
+                    View experience <ArrowRight size={17} aria-hidden="true" />
+                  </Link>
+                  <ResumeLink href={media.resume} className="resume-text-link hero-resume-link" />
+                </div>
               </HeroActions>
-              <ResumeLink href={media.resume} className="resume-text-link" />
             </div>
 
             <div className="home-hero-visual">
@@ -133,6 +142,18 @@ export default function Home() {
                 </StaggerItem>
               ))}
             </Stagger>
+            <div className="expertise-accordion">
+              {expertise.map((item, index) => (
+                <details className="expertise-disclosure" key={item.title}>
+                  <summary>
+                    <span className="expertise-number">0{index + 1}</span>
+                    <span>{item.title}</span>
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </summary>
+                  <p>{item.description}</p>
+                </details>
+              ))}
+            </div>
           </RevealGroup>
         </section>
 

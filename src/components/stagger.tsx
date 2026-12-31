@@ -63,7 +63,7 @@ export function StaggerItem({
 
   return (
     <m.article
-      className={className}
+      className={className ? `stagger-motion ${className}` : "stagger-motion"}
       variants={itemVariants}
       whileHover={reduceMotion ? undefined : { y: -3 }}
       transition={{ duration: 0.16, ease: [0.4, 0, 0.2, 1] }}

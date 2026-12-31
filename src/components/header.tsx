@@ -7,6 +7,18 @@ import { useEffect, useRef, useState } from "react";
 import { navigation } from "@/data/navigation";
 import { personal } from "@/data/personal";
 
+function normalizePath(path: string) {
+  return path.replace(/\/+$/, "") || "/";
+}
+
+function isActiveRoute(pathname: string, href: string) {
+  const currentPath = normalizePath(pathname);
+  const linkPath = normalizePath(href);
+  return linkPath === "/"
+    ? currentPath === "/"
+    : currentPath === linkPath || currentPath.startsWith(`${linkPath}/`);
+}
+
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -57,10 +69,28 @@ export function Header() {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
     const nav = navRef.current;
+    const root = document.documentElement;
+    const body = document.body;
+    const scrollY = window.scrollY;
+    const rootOverflow = root.style.overflow;
+    const bodyOverflow = body.style.overflow;
+    const rootScrollBehavior = root.style.scrollBehavior;
+    root.style.overflow = "hidden";
+    root.style.scrollBehavior = "auto";
+    body.style.overflow = "hidden";
+
     const focusable = nav?.querySelectorAll<HTMLElement>(
       "a[href], button:not([disabled])",
     );
-    focusable?.[0]?.focus();
+    focusable?.[0]?.focus({ preventScroll: true });
+    window.scrollTo(0, scrollY);
+
+    const preventBackgroundScroll = (event: TouchEvent) => {
+      if (!nav?.contains(event.target as Node)) event.preventDefault();
+    };
+    const preventBackgroundWheel = (event: WheelEvent) => {
+      if (!nav?.contains(event.target as Node)) event.preventDefault();
+    };
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -80,9 +110,20 @@ export function Header() {
     };
 
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("touchmove", preventBackgroundScroll, {
+      passive: false,
+    });
+    window.addEventListener("wheel", preventBackgroundWheel, {
+      passive: false,
+    });
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      previous?.focus();
+      window.removeEventListener("touchmove", preventBackgroundScroll);
+      window.removeEventListener("wheel", preventBackgroundWheel);
+      root.style.overflow = rootOverflow;
+      root.style.scrollBehavior = rootScrollBehavior;
+      body.style.overflow = bodyOverflow;
+      previous?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -99,18 +140,21 @@ export function Header() {
           className={open ? "nav-links nav-open" : "nav-links"}
           aria-label="Primary navigation"
         >
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={pathname === item.href ? "active" : ""}
-              aria-current={pathname === item.href ? "page" : undefined}
-              ref={pathname === item.href ? activeLinkRef : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navigation.map((item) => {
+            const isActive = isActiveRoute(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={isActive ? "active" : ""}
+                aria-current={isActive ? "page" : undefined}
+                ref={isActive ? activeLinkRef : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <span
             className="nav-active-line"
             style={{

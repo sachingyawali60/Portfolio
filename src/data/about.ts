@@ -1,5 +1,5 @@
 export const about = {
-  introduction: "I am Sachin Gyawali, an SEO & Growth Marketing Specialist based in Kathmandu, Nepal. I have 4+ years of SEO experience and 1.5+ years each in Meta Ads and Google Ads.",
+  introduction: "My work brings technical SEO, useful content, paid campaigns, and measurement together. I start with audience needs and research, prioritize the most useful improvements, then keep adjusting based on what the evidence shows.",
   careerJourney: [
     {
       heading: "SEO specialization",

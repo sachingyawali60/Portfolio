@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { siteConfig } from "@/data/personal";
 
 export const metadata: Metadata = {
   title: "Page not found",
   robots: { index: false, follow: false },
+  openGraph: {
+    type: "website",
+    url: `${siteConfig.url}/404/`,
+    title: "Page not found",
+  },
 };
 
 export default function NotFound() {

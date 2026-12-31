@@ -10,5 +10,12 @@ export function createPageMetadata(
     title,
     description,
     alternates: { canonical: `${siteConfig.url}${path}` },
+    openGraph: {
+      type: "website",
+      url: `${siteConfig.url}${path}`,
+      title,
+      description,
+      images: [`${siteConfig.url}/images/og.png`],
+    },
   };
 }

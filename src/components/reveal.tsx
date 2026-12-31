@@ -28,13 +28,13 @@ function RevealItem({
 
   return (
     <m.div
-      className={className}
+      className={className ? `reveal-motion ${className}` : "reveal-motion"}
       initial={
         mounted && !reduceMotion
           ? { opacity: 0, y: 18 }
           : false
       }
-      animate={inView || reduceMotion ? { opacity: 1, y: 0 } : undefined}
+      animate={mounted && (inView || reduceMotion) ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.55, delay, ease: easing }}
     >
       {children}
@@ -133,7 +133,7 @@ export function SectionHeading({
               : false
           }
           animate={
-            groupInView || reduceMotion
+            mounted && (groupInView || reduceMotion)
               ? { scaleX: 1 }
               : undefined
           }

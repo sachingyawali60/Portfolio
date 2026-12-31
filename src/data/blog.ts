@@ -65,7 +65,7 @@ The deliverable is a short, ordered list. For each item, say what is wrong, wher
 
 An audit finds problems. It does not promise rankings. What it can do is remove obstacles so the content you publish has a fair chance to be found.
 
-If you want a structured review of your own site, see my [technical SEO service](https://sachingyawali.com.np/services/#technical-seo).`,
+If you want a structured review of your own site, see my [technical SEO service](https://www.sachingyawali.com.np/services/#technical-seo).`,
   },
   {
     slug: "keyword-research-search-intent",
@@ -138,7 +138,7 @@ Group related pages around a subject you can speak about credibly. Link them to 
 
 Search behaviour changes. Every few months, check which queries are rising, which pages have slipped and which intents have shifted. Update the map, then update the pages.
 
-For help turning research into a content plan, see my [keyword research and strategy service](https://sachingyawali.com.np/services/#keyword-research). To check that the pages you plan to build can be crawled and indexed, read my [technical SEO audit guide](https://sachingyawali.com.np/blog/technical-seo-audit-practical-guide/).`,
+For help turning research into a content plan, see my [keyword research and strategy service](https://www.sachingyawali.com.np/services/#keyword-research). To check that the pages you plan to build can be crawled and indexed, read my [technical SEO audit guide](https://www.sachingyawali.com.np/blog/technical-seo-audit-practical-guide/).`,
   },
   {
     slug: "measure-seo-performance",
@@ -206,6 +206,6 @@ Include things that did not work. An honest report builds more trust than a flat
 
 SEO results usually take time to appear, and no one can promise a particular ranking or traffic number. What you can do is measure consistently, fix what the data points to and review the plan on a regular schedule.
 
-If you want help setting up measurement or reviewing performance, see my [digital growth strategy service](https://sachingyawali.com.np/services/#seo-audits). To plan which pages to improve, start with my guide to [keyword research and search intent](https://sachingyawali.com.np/blog/keyword-research-search-intent/).`,
+If you want help setting up measurement or reviewing performance, see my [digital growth strategy service](https://www.sachingyawali.com.np/services/#seo-audits). To plan which pages to improve, start with my guide to [keyword research and search intent](https://www.sachingyawali.com.np/blog/keyword-research-search-intent/).`,
   },
 ];

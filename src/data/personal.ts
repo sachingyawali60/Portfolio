@@ -20,6 +20,6 @@ export const personal = {
 
 export const siteConfig = {
   name: "Sachin Gyawali",
-  url: "https://sachingyawali.com.np",
+  url: "https://www.sachingyawali.com.np",
   locale: "en_US",
 };

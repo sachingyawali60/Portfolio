@@ -3,7 +3,7 @@ import { extname, join, relative, resolve } from "node:path";
 
 const root = resolve(".");
 const outDir = join(root, "out");
-const siteUrl = "https://sachingyawali.com.np";
+const siteUrl = "https://www.sachingyawali.com.np";
 const failures = [];
 
 function fail(message) {
@@ -119,8 +119,29 @@ if (!existsSync(outDir)) {
       (attribute(tag, "rel") ?? "").split(/\s+/).includes("canonical"),
     );
     const canonical = canonicalTag ? attribute(canonicalTag, "href") : null;
-    if (!canonical || !/^https:\/\/sachingyawali\.com\.np(?:\/|$)/.test(canonical)) {
+    if (!canonical || !/^https:\/\/www\.sachingyawali\.com\.np(?:\/|$)/.test(canonical)) {
       fail(`${route}: missing absolute canonical`);
+    }
+
+    const expectedPageUrl = `${siteUrl}${route}`;
+    const openGraphUrlTag = metaTags.find(
+      (tag) => attribute(tag, "property") === "og:url",
+    );
+    const openGraphUrl = openGraphUrlTag
+      ? attribute(openGraphUrlTag, "content")
+      : null;
+    if (openGraphUrl !== expectedPageUrl) {
+      fail(`${route}: og:url must be ${expectedPageUrl}`);
+    }
+
+    const openGraphImageTag = metaTags.find(
+      (tag) => attribute(tag, "property") === "og:image",
+    );
+    const openGraphImage = openGraphImageTag
+      ? attribute(openGraphImageTag, "content")
+      : null;
+    if (openGraphImage !== `${siteUrl}/images/og.png`) {
+      fail(`${route}: og:image must use the www site URL`);
     }
 
     for (const imageTag of html.match(/<img\b[^>]*>/gi) ?? []) {
@@ -191,13 +212,13 @@ if (!existsSync(outDir)) {
       }
       if (url.hostname === "www.linkedin.com") continue;
       if (
-        url.hostname !== "sachingyawali.com.np" &&
+        url.hostname !== "www.sachingyawali.com.np" &&
         url.hostname !== "localhost"
       ) {
         fail(`${route}: non-site URL ${href}`);
         continue;
       }
-      if (url.hostname === "www.sachingyawali.com.np" || url.protocol !== "https:") {
+      if (url.hostname === "sachingyawali.com.np" || url.protocol !== "https:") {
         fail(`${route}: invalid self URL ${href}`);
       }
       const targetFile = fileForUrl(url);

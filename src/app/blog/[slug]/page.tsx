@@ -23,7 +23,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const article = articles.find((item) => item.slug === slug && item.published);
-  if (!article) return { title: "Article unavailable", robots: { index: false, follow: false } };
+  if (!article) {
+    return {
+      title: "Article unavailable",
+      robots: { index: false, follow: false },
+      openGraph: {
+        type: "website",
+        url: `${siteConfig.url}/blog/${slug}`,
+        title: "Article unavailable",
+      },
+    };
+  }
   return {
     title: article.title,
     description: article.excerpt,
